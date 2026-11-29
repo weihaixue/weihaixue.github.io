@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魏海雪的博客</title>
+  <meta name="description" content="魏海雪的个人博客 —— 记录学习、生活与思考。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">魏海雪的博客</a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== 个人介绍 ===== -->
+    <section class="hero">
+      <div class="hero-decor" aria-hidden="true"></div>
+      <div class="hero-avatar">W</div>
+      <h1>你好，我是魏海雪 👋</h1>
+      <p>这里是我的个人博客，记录学习心得、生活思考，以及一些有趣的项目实践。相信慢慢积累的力量，也相信动手去做比空想更重要。随便逛逛吧～</p>
+      <div class="hero-links">
+        <a href="about.html">关于我</a>
+        <a href="#posts">文章列表</a>
+        <a href="https://github.com/weihaixue" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <!-- ===== 技能 / 兴趣标签 ===== -->
+    <h2 class="section-title">我在关注</h2>
+    <div class="tag-cloud">
+      <span class="tag tag-blue">前端开发</span>
+      <span class="tag tag-green">写作 & 阅读</span>
+      <span class="tag tag-amber">折腾小工具</span>
+      <span class="tag tag-purple">效率方法</span>
+      <span class="tag tag-rose">摄影</span>
+      <span class="tag tag-cyan">开源项目</span>
+    </div>
+
+    <!-- ===== 最近在做的项目 ===== -->
+    <h2 class="section-title">最近在做</h2>
+    <div class="project-grid">
+      <a class="project-card" href="posts/2026-11-18-todo-tool.html">
+        <div class="project-icon">✅</div>
+        <h3>极简待办清单</h3>
+        <p>不到 100 行代码的待办小工具，数据存本地，打开即用，关掉不丢。</p>
+        <span class="project-link">了解更多 →</span>
+      </a>
+      <a class="project-card" href="https://github.com/weihaixue" target="_blank" rel="noopener">
+        <div class="project-icon">📚</div>
+        <h3>读书笔记仓库</h3>
+        <p>把每本书的精华整理成卡片，持续更新，方便日后回顾和检索。</p>
+        <span class="project-link">去 GitHub 看看 →</span>
+      </a>
+      <a class="project-card" href="about.html">
+        <div class="project-icon">✏️</div>
+        <h3>坚持写作</h3>
+        <p>每周至少更新一篇博客，把学到的、想到的写下来，慢慢积累。</p>
+        <span class="project-link">关于我 →</span>
+      </a>
+    </div>
+
+    <!-- ===== 文章列表 ===== -->
+    <h2 class="section-title" id="posts">最新文章</h2>
+    <ul id="post-list" class="post-list">
+      <!-- 文章由 js/main.js 自动渲染，数据在 js/posts.js -->
+      <li class="post-empty">加载中…</li>
+    </ul>
+  </main>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> 魏海雪 · 用 ❤️ 搭建</p>
+    <p>Powered by GitHub Pages</p>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

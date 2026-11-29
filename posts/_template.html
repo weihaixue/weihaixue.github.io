@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ① 把【文章标题】换成你的标题 -->
+  <title>文章标题 — 魏海雪的博客</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html">魏海雪的博客</a>
+      <nav class="site-nav">
+        <a href="../index.html">首页</a>
+        <a href="../about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <header class="article-header">
+        <!-- ② 文章大标题 -->
+        <h1 class="article-title">文章标题</h1>
+        <div class="article-meta">
+          <!-- ③ 改成发布日期 -->
+          <time datetime="2026-11-29">2026年11月29日</time>
+          <span>·</span>
+          <!-- ④ 分类/标签，可随意写或删掉 -->
+          <span>随笔</span>
+        </div>
+      </header>
+
+      <div class="article-content">
+        <!-- ⑤ 在这里写正文，用下面的标签排版：
+
+        段落：        <p>一段话</p>
+        二级标题：    <h2>小节标题</h2>
+        三级标题：    <h3>小标题</h3>
+        引用：        <blockquote>引用的话</blockquote>
+        无序列表：    <ul><li>条目一</li><li>条目二</li></ul>
+        有序列表：    <ol><li>第一步</li><li>第二步</li></ol>
+        链接：        <a href="https://网址" target="_blank">链接文字</a>
+        行内代码：    <code>代码</code>
+        代码块：      <pre><code>多行代码</code></pre>
+        分割线：      <hr />
+        图片：        <img src="图片地址" alt="描述" />
+
+        -->
+
+        <p>在这里开始写你的第一篇正文……</p>
+      </div>
+
+      <div class="article-footer">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> 魏海雪 · 用 ❤️ 搭建</p>
+  </footer>
+
+  <script src="../js/posts.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用 100 行代码做了个待办清单小工具 — 魏海雪的博客</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html">魏海雪的博客</a>
+      <nav class="site-nav">
+        <a href="../index.html">首页</a>
+        <a href="../about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <header class="article-header">
+        <h1 class="article-title">用 100 行代码做了个待办清单小工具</h1>
+        <div class="article-meta">
+          <time datetime="2026-11-18">2026年11月18日</time>
+          <span>·</span>
+          <span>项目分享</span>
+        </div>
+      </header>
+
+      <div class="article-content">
+        <p>一直想要一个极简的待办清单：不用注册、不联网、打开就能用、关掉数据还在。市面上的工具要么太复杂，要么有广告。干脆自己写一个，顺便练手。</p>
+
+        <blockquote>
+          最好的工具，是你自己会用、并且愿意一直用下去的那个。
+        </blockquote>
+
+        <h2>需求很简单</h2>
+        <ul>
+          <li>添加 / 删除 / 勾选完成</li>
+          <li>数据存在浏览器本地，关掉不丢</li>
+          <li>一个 HTML 文件搞定，双击就能用</li>
+        </ul>
+
+        <h2>核心代码</h2>
+        <p>其实就一个 <code>localStorage</code> 读写 + 列表渲染，加起来不到 100 行：</p>
+        <pre><code>// 读取
+let todos = JSON.parse(localStorage.getItem('todos') || '[]');
+
+// 保存
+function save() {
+  localStorage.setItem('todos', JSON.stringify(todos));
+  render();
+}
+
+// 渲染
+function render() {
+  list.innerHTML = todos.map((t, i) => `
+    &lt;li&gt;
+      &lt;input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggle(${i})"&gt;
+      &lt;span style="${t.done ? 'text-decoration:line-through;color:#999' : ''}"&gt;${t.text}&lt;/span&gt;
+      &lt;button onclick="remove(${i})"&gt;×&lt;/button&gt;
+    &lt;/li&gt;
+  `).join('');
+}</code></pre>
+
+        <h2>做的过程中学到的</h2>
+        <p>东西虽小，但还是踩了几个小坑：</p>
+        <ol>
+          <li><strong>XSS 风险</strong>：直接把用户输入拼进 HTML 会有注入风险，后来改成了转义。</li>
+          <li><strong>空状态</strong>：没有任务时要显示"暂无待办"，而不是留一片空白。</li>
+          <li><strong>键盘体验</strong>：输入框按回车就能添加，比每次点按钮顺手太多。</li>
+        </ol>
+
+        <h2>用了两周的感受</h2>
+        <p>意外地好用。因为没有任何多余功能，打开就能专注地记下要做的事，勾掉的时候还挺有成就感。数据存在本地，也不用担心隐私问题。</p>
+        <p>有时候"够用"比"强大"更重要。一个 100 行的小工具，解决了我每天的真实需求，这就值了。</p>
+
+        <hr />
+        <p>代码已经放在我的 GitHub 上，感兴趣的可以去看看。如果你也有想做的小工具，别等"准备好"——像我这样，从最小的版本开始写起来，比什么都强。</p>
+      </div>
+
+      <div class="article-footer">
+        <a class="back-link" href="../index.html">← 返回首页</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> 魏海雪 · 用 ❤️ 搭建</p>
+  </footer>
+
+  <script src="../js/posts.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
