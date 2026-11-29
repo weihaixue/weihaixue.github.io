@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>被撕掉的最后一页 · 从《喜鹊谋杀案》看信息迷雾</title>
+<meta name="description" content="新闻传播学视角下的《喜鹊谋杀案》视觉风格演示：信息缺口、框架、标签与真相的最后一页。" />
+<meta name="x-content-type" content="presentation" />
+<meta name="x-presentation-version" content="1.0" />
+<meta name="x-presentation-indicator" content="deck-stage .slide" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./_shared/base.css" />
+
+<style>
+  /* ================= MAGPIE MURDERS :: 红 / 黑 / 白 ================= */
+  :root{
+    --ink:#0a0a0b;
+    --ink-2:#131316;
+    --paper:#efece4;
+    --paper-2:#e4dfd2;
+    --red:#c8102e;
+    --red-2:#e11d2e;
+    --muted:#6d685c;
+    --line:rgba(10,10,11,.18);
+    --line-d:rgba(239,236,228,.22);
+    --serif:"Playfair Display","Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"Barlow Condensed","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --mono:"JetBrains Mono","Consolas","Courier New",monospace;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --fit:1;
+    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+
+  html,body{height:100%;overflow:hidden;background:#050506}
+  deck-stage{background:#050506}
+
+  /* ---------- 丝滑转场：慢速交叉溶解 + 位移 + 失焦 ---------- */
+  .slide{
+    padding:0;
+    display:block;
+    background:#050506;
+    transition:opacity 1s var(--ease-out), transform 1.15s var(--ease-out), filter 1s var(--ease-out);
+    transform:translateY(30px) scale(.988);
+    filter:blur(5px);
+  }
+  .slide.active{opacity:1;transform:none;filter:blur(0)}
+  .slide.prev{transform:translateY(-20px) scale(.992);filter:blur(5px)}
+
+  .stage{
+    position:absolute;left:50%;top:50%;
+    margin-left:-960px;margin-top:-540px;
+    width:1920px;height:1080px;flex:none;overflow:hidden;
+    transform:scale(var(--fit));
+    transform-origin:center center;
+    padding:64px 110px;
+    display:flex;flex-direction:column;
+    font-family:var(--sans);
+  }
+  .slide.dark  .stage{background:radial-gradient(115% 85% at 72% 6%, #1c1c20 0%, #0b0b0d 52%, #050506 100%);color:var(--paper)}
+  .slide.paper .stage{background:linear-gradient(178deg,#f3f0e8 0%,#eae5d9 100%);color:var(--ink)}
+  .stage::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:var(--noise);background-size:220px 220px;
+    opacity:.055;mix-blend-mode:multiply;
+  }
+  .dark .stage::after{mix-blend-mode:screen;opacity:.075}
+
+  /* 纸张装订线 + 裁切标记 */
+  .paper .stage::before{
+    content:"";position:absolute;left:74px;top:0;bottom:0;width:1px;
+    background:rgba(200,16,46,.28);
+  }
+  .crop{position:absolute;width:18px;height:18px;border-color:currentColor;opacity:.28;pointer-events:none}
+  .crop.tl{top:26px;left:30px;border-left:1px solid;border-top:1px solid}
+  .crop.tr{top:26px;right:30px;border-right:1px solid;border-top:1px solid}
+  .crop.bl{bottom:26px;left:30px;border-left:1px solid;border-bottom:1px solid}
+  .crop.br{bottom:26px;right:30px;border-right:1px solid;border-bottom:1px solid}
+
+  /* ---------- 通用 ---------- */
+  .topbar,.bottombar{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);height:34px;flex:none;
+  }
+  .dark .topbar,.dark .bottombar{color:rgba(239,236,228,.5)}
+  .topbar .brand{display:flex;align-items:center;gap:12px;color:var(--red);font-weight:500}
+  .topbar .brand i{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+
+  .kicker{
+    font-family:var(--mono);font-size:15px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--red);display:flex;align-items:center;gap:14px;margin-bottom:22px;
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:var(--red)}
+
+  .h2{
+    font-family:var(--serif);font-weight:700;font-size:70px;line-height:1.1;
+    letter-spacing:.01em;margin:0 0 18px;
+  }
+  .h2 em{font-style:normal;color:var(--red)}
+  .lede{font-size:24px;line-height:1.75;color:var(--muted);max-width:62ch;font-weight:400}
+  .dark .lede{color:rgba(239,236,228,.66)}
+  .serif{font-family:var(--serif)}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- 入场动画（随 slide.active 触发） ---------- */
+  .rise{opacity:0;transform:translateY(26px);transition:opacity .95s var(--ease-out) 160ms, transform .95s var(--ease-out) 160ms}
+  .rise[style*="--d"]{transition-delay:calc(160ms + var(--d) * 90ms)}
+  .slide.active .rise{opacity:1;transform:none}
+  .grow{opacity:0;transform:scaleX(0);transform-origin:left;transition:opacity .8s ease 200ms,transform 1.1s var(--ease-out) 200ms}
+  .slide.active .grow{opacity:1;transform:scaleX(1)}
+
+  /* ---------- 封面 ---------- */
+  .cover{display:grid;grid-template-columns:1.18fr .82fr;align-items:center;flex:1;position:relative}
+  .cover-copy{position:relative;z-index:3;padding-top:10px}
+  .cover-title{
+    font-family:var(--serif);font-weight:900;font-size:150px;line-height:1.06;
+    letter-spacing:.015em;margin:0 0 34px;color:var(--paper);
+  }
+  .cover-title em{font-style:normal;color:var(--red)}
+  .cover-sub{font-size:31px;line-height:1.6;color:rgba(239,236,228,.72);font-weight:400;max-width:24ch;margin-bottom:44px}
+  .cover-meta{display:flex;gap:22px;align-items:center;font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:rgba(239,236,228,.5);text-transform:uppercase}
+  .cover-meta b{color:var(--paper);font-weight:500}
+  .cover-meta .sep{width:1px;height:16px;background:rgba(239,236,228,.28)}
+  .cover-thread{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:1}
+  .cover-stamp{
+    position:absolute;right:64px;bottom:120px;z-index:3;
+    border:2px solid var(--red);color:var(--red);
+    font-family:var(--mono);font-size:18px;letter-spacing:.32em;
+    padding:12px 20px;transform:rotate(-8deg);opacity:.85;text-transform:uppercase;
+  }
+
+  /* ---------- 目录 ---------- */
+  .toc{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:start;flex:1}
+  .toc-head .kicker{margin-bottom:26px}
+  .toc-head h2{font-family:var(--serif);font-size:96px;line-height:1;margin:0 0 26px;font-weight:900}
+  .toc-head p{font-size:22px;line-height:1.7;color:var(--muted);max-width:22ch}
+  .toc-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .toc-list li{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .toc-list .n{font-family:var(--serif);font-size:52px;font-weight:700;color:var(--red);line-height:1}
+  .toc-list h3{font-family:var(--serif);font-size:34px;margin:0 0 4px;font-weight:700}
+  .toc-list p{margin:0;font-size:17px;color:var(--muted);letter-spacing:.02em}
+  .toc-list .en{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#9a9487;text-transform:uppercase}
+
+  /* ---------- 谜面 ---------- */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:90px;align-items:center;flex:1}
+  .mystery-title{font-family:var(--serif);font-size:105px;line-height:1.12;font-weight:900;margin:0 0 30px;letter-spacing:.01em}
+  .mystery-title em{font-style:normal;color:var(--red)}
+  .mystery-text{font-size:23px;line-height:1.85;color:rgba(239,236,228,.7);max-width:30ch}
+  .dossier{border:1px solid var(--line-d);background:rgba(255,255,255,.03);padding:40px 42px;position:relative}
+  .dossier::before{content:"DOSSIER · 手稿";position:absolute;top:-11px;left:34px;background:#0b0b0d;padding:0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--red)}
+  .d-row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line-d)}
+  .d-row:last-child{border-bottom:none}
+  .d-row span{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:rgba(239,236,228,.45);text-transform:uppercase}
+  .d-row b{font-family:var(--serif);font-size:28px;font-weight:600}
+  .d-row b.red{color:var(--red)}
+  .insight{
+    margin-top:34px;border-left:3px solid var(--red);padding:8px 0 8px 26px;
+    font-family:var(--serif);font-size:27px;line-height:1.75;color:rgba(239,236,228,.85);
+  }
+  .insight small{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:rgba(239,236,228,.4);text-transform:uppercase}
+
+  /* ---------- 案例一 时间轴 ---------- */
+  .tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:24px}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:41px;height:1px;background:var(--line)}
+  .tl-item{position:relative;padding-top:74px}
+  .tl-item::before{content:"";position:absolute;top:33px;left:0;width:17px;height:17px;border-radius:50%;background:var(--red);box-shadow:0 0 0 7px rgba(200,16,46,.1)}
+  .tl-time{position:absolute;top:0;left:0;font-family:var(--mono);font-size:21px;font-weight:500;color:var(--red);letter-spacing:.04em}
+  .tl-item h3{font-family:var(--serif);font-size:27px;line-height:1.35;margin:0 0 10px;font-weight:700}
+  .tl-item p{margin:0;font-size:17px;line-height:1.65;color:var(--muted)}
+  .case-foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .case-foot .note{font-family:var(--serif);font-size:24px;color:var(--ink)}
+  .case-foot .note em{font-style:normal;color:var(--red)}
+  .tagset{display:flex;gap:10px}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:7px 13px;color:var(--muted)}
+
+  /* ---------- 案例二 ---------- */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .flow-step{padding:22px 20px 24px 0;position:relative;padding-right:18px}
+  .flow-step + .flow-step{padding-left:20px;border-left:1px solid var(--line)}
+  .flow-step .idx{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--red)}
+  .flow-step h4{font-family:var(--serif);font-size:21px;line-height:1.4;margin:10px 0 8px;font-weight:700}
+  .flow-step p{font-size:15px;line-height:1.6;color:var(--muted);margin:0}
+  .case2-bottom{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;margin-top:30px;align-items:stretch}
+  .case2-quote{font-family:var(--serif);font-size:30px;line-height:1.6;color:var(--ink);padding-left:26px;border-left:3px solid var(--red)}
+  .case2-quote em{font-style:normal;color:var(--red)}
+  .verdict{border:1px solid var(--ink);padding:22px 26px;display:flex;flex-direction:column;justify-content:center;background:rgba(255,255,255,.35)}
+  .verdict .v-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .verdict .v-main{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px}
+  .verdict .v-sub{font-size:15px;color:var(--muted);line-height:1.6}
+
+  /* ---------- 拆解 ---------- */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-d);margin-top:16px;border:1px solid var(--line-d)}
+  .quad-cell{background:#0c0c0e;padding:30px 38px;display:grid;grid-template-columns:74px 1fr;gap:22px;align-items:start}
+  .quad-cell .qn{font-family:var(--serif);font-size:46px;color:var(--red);line-height:1;font-weight:700}
+  .quad-cell h4{font-family:var(--serif);font-size:28px;margin:0 0 8px;font-weight:700}
+  .quad-cell p{font-size:18px;line-height:1.65;color:rgba(239,236,228,.6);margin:0}
+  .quad-foot{margin-top:26px;display:flex;align-items:center;gap:20px;font-family:var(--serif);font-size:27px;color:rgba(239,236,228,.9)}
+  .quad-foot::before{content:"";width:40px;height:2px;background:var(--red);flex:none}
+  .quad-foot em{font-style:normal;color:var(--red)}
+
+  /* ---------- 结语 ---------- */
+  .end-title{font-family:var(--serif);font-size:108px;font-weight:900;line-height:1.1;margin:0 0 16px;letter-spacing:.01em}
+  .end-title em{font-style:normal;color:var(--red)}
+  .end-sub{font-size:24px;color:var(--muted);margin-bottom:44px}
+  .praxis{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;margin-bottom:42px}
+  .praxis .p{padding-top:20px;border-top:2px solid var(--ink)}
+  .praxis .p .pn{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+  .praxis .p h4{font-family:var(--serif);font-size:32px;margin:12px 0 10px;font-weight:700}
+  .praxis .p p{font-size:17px;line-height:1.7;color:var(--muted);margin:0}
+  .end-quote{font-family:var(--serif);font-size:36px;line-height:1.55;font-weight:600;max-width:30ch}
+  .end-quote .dot{color:var(--red)}
+  .end-quote small{display:block;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:400}
+
+  /* ---------- 尾页 ---------- */
+  .thanks{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+  .thanks h2{font-family:var(--serif);font-size:190px;font-weight:900;line-height:1;margin:0;letter-spacing:.04em}
+  .thanks .en{font-family:var(--mono);font-size:16px;letter-spacing:.5em;color:var(--red);text-transform:uppercase;margin-top:16px}
+  .thanks .line{width:120px;height:2px;background:var(--red);margin:30px auto}
+  .thanks .msg{font-family:var(--serif);font-size:30px;color:rgba(239,236,228,.8)}
+  .refs{position:absolute;left:110px;right:110px;bottom:58px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line-d);padding-top:16px}
+  .refs p{margin:0;font-size:11px;line-height:1.7;color:rgba(239,236,228,.35);font-family:var(--mono);letter-spacing:.02em;max-width:1100px}
+  .refs .sig{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:rgba(239,236,228,.5);text-align:right;white-space:nowrap;padding-left:30px}
+
+  /* ---------- 顶部常驻喜鹊印记（跨页平滑形变） ---------- */
+  .morph{position:fixed;inset:0;pointer-events:none;z-index:4}
+  .morph-box{position:absolute;left:50%;top:50%;margin-left:-960px;margin-top:-540px;width:1920px;height:1080px;transform:scale(var(--fit));transform-origin:center center}
+  .morph-mark{
+    position:absolute;top:0;left:0;width:320px;height:320px;
+    transform-origin:top left;
+    transition:transform 1.25s var(--ease-out), opacity 1s ease, color 1s ease;
+    opacity:0;color:var(--paper);
+  }
+
+  /* 小屏兜底 */
+  @media (max-width:900px){
+    .stage{transform:scale(var(--fit));}
+  }
+</style>
+</head>
+<body>
+
+<div class="morph" aria-hidden="true">
+  <div class="morph-box">
+    <svg class="morph-mark" viewBox="0 0 260 260" fill="none">
+      <path d="M128 62 L162 104 L128 146 L94 104 Z" fill="currentColor"/>
+      <path d="M122 104 L18 52 L64 122 Z" fill="currentColor"/>
+      <path d="M134 104 L238 52 L192 122 Z" fill="currentColor"/>
+      <path d="M128 146 L112 214 L144 214 Z" fill="currentColor"/>
+      <path d="M94 104 L56 110 L94 118 Z" fill="currentColor"/>
+      <circle cx="143" cy="91" r="9" fill="#c8102e"/>
+      <circle cx="143" cy="91" r="3" fill="#0a0a0b"/>
+    </svg>
+  </div>
+</div>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ 01 封面 ============ -->
+  <section class="slide dark" data-deck-label="封面" data-mx="1230" data-my="10" data-ms="1.55" data-mo="1" data-mc="paper">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> MAGPIE MURDERS · CASE FILE 004</span>
+        <span>新闻传播学 · 第 4 次作业</span>
+      </header>
+
+      <div class="body">
+        <div class="cover">
+          <div class="cover-copy">
+            <div class="kicker rise">悬疑 · 推理 · 真相</div>
+            <h1 class="cover-title rise" style="--d:1">被撕掉的<br /><em>最后一页</em></h1>
+            <p class="cover-sub rise" style="--d:2">从《喜鹊谋杀案》看信息迷雾中的真相拼图</p>
+            <div class="cover-meta rise" style="--d:3">
+              <b>魏海雪</b><span class="sep"></span><span>新闻传播学视角</span><span class="sep"></span><span>2026.11</span>
+            </div>
+          </div>
+          <div></div>
+        </div>
+        <div class="cover-stamp rise" style="--d:4">UNFINISHED</div>
+      </div>
+
+      <footer class="bottombar">
+        <span>封面 · COVER</span>
+        <span>01 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 02 目录 ============ -->
+  <section class="slide paper" data-deck-label="目录" data-mx="1520" data-my="70" data-ms=".5" data-mo=".16" data-mc="ink">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> MAGPIE MURDERS</span>
+        <span>目录 · CONTENTS</span>
+      </header>
+
+      <div class="body">
+        <div class="toc">
+          <div class="toc-head">
+            <div class="kicker rise">CONTENTS</div>
+            <h2 class="rise" style="--d:1">四页<br />档案</h2>
+            <p class="rise" style="--d:2">一条线索，两起案件，<br />一种机制，一个追问。</p>
+          </div>
+          <ol class="toc-list">
+            <li class="rise" style="--d:1">
+              <span class="n">01</span>
+              <div><h3>谜面</h3><p>一本缺了最后一页的小说</p></div>
+              <span class="en">The Missing Chapter</span>
+            </li>
+            <li class="rise" style="--d:2">
+              <span class="n">02</span>
+              <div><h3>案例</h3><p>两场被提前定论的真相</p></div>
+              <span class="en">Two Reversals</span>
+            </li>
+            <li class="rise" style="--d:3">
+              <span class="n">03</span>
+              <div><h3>拆解</h3><p>信息缺口如何被悄悄填补</p></div>
+              <span class="en">Filling the Gap</span>
+            </li>
+            <li class="rise" style="--d:4">
+              <span class="n">04</span>
+              <div><h3>结语</h3><p>谁来写下最后一页</p></div>
+              <span class="en">Who Writes the End</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <span>目录 · CONTENTS</span>
+        <span>02 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 03 谜面 ============ -->
+  <section class="slide dark" data-deck-label="谜面：一本缺页的小说" data-mx="1420" data-my="44" data-ms=".82" data-mo=".9" data-mc="paper">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> 01 / 谜面</span>
+        <span>THE MISSING CHAPTER</span>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <div class="kicker rise">01 · 谜面</div>
+            <h2 class="mystery-title rise" style="--d:1">一本书，<br />少了<em>一章</em>。</h2>
+            <p class="mystery-text rise" style="--d:2">编辑苏珊收到作家艾伦·康威的新作手稿，读到一半发现——最后一章不见了。第二天，艾伦死在自家庄园。书里书外，两桩悬案同时开场。</p>
+          </div>
+          <div class="dossier rise" style="--d:2">
+            <div class="d-row"><span>文本结构</span><b>书中书 · 案中案</b></div>
+            <div class="d-row"><span>叙述视角</span><b>编辑 = 读者 = 侦探</b></div>
+            <div class="d-row"><span>缺失部分</span><b class="red">最后一章</b></div>
+            <div class="d-row"><span>叙事引擎</span><b>信息缺口</b></div>
+          </div>
+        </div>
+        <div class="insight rise" style="--d:3">
+          信息缺口（information gap）是悬疑的发动机，也是流量的发动机——人们无法忍受一个没有结局的故事。
+          <small>Loewenstein · Curiosity Gap Theory, 1994</small>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <span>谜面 · THE MISSING CHAPTER</span>
+        <span>03 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 04 案例一 ============ -->
+  <section class="slide paper" data-deck-label="案例一：重庆公交坠江" data-mx="1548" data-my="64" data-ms=".46" data-mo=".14" data-mc="ink">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> 02 / 案例一</span>
+        <span>CHONGQING · 2018.10.28</span>
+      </header>
+
+      <div class="body">
+        <div class="kicker rise">02 · 案例一</div>
+        <h2 class="h2 rise" style="--d:1">重庆公交坠江：<em>被抢发的六小时</em></h2>
+        <div class="tl">
+          <div class="tl-item rise" style="--d:1">
+            <span class="tl-time">10:08</span>
+            <h3>公交车坠江</h3>
+            <p>22 路公交在万州长江二桥与轿车相撞后坠江，车上 15 人。</p>
+          </div>
+          <div class="tl-item rise" style="--d:2">
+            <span class="tl-time">数小时内</span>
+            <h3>“女司机逆行”</h3>
+            <p>未经核实的说法刷屏，轿车司机被“人肉”、被辱骂。</p>
+          </div>
+          <div class="tl-item rise" style="--d:3">
+            <span class="tl-time">18:00</span>
+            <h3>警方通报反转</h3>
+            <p>公交越过中心实线，撞击对向正常行驶的轿车。</p>
+          </div>
+          <div class="tl-item rise" style="--d:4">
+            <span class="tl-time">10.30</span>
+            <h3>车内视频公布</h3>
+            <p>乘客与司机争执、抢夺方向盘，车辆失控。</p>
+          </div>
+        </div>
+        <div class="case-foot rise" style="--d:5">
+          <div class="note">在真相抵达之前，<em>情绪已经完成了审判</em>。</div>
+          <div class="tagset">
+            <span class="tag">首发定论</span><span class="tag">标签化</span><span class="tag">反转成本</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <span>案例一 · CASE 01</span>
+        <span>04 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 05 案例二 ============ -->
+  <section class="slide paper" data-deck-label="案例二：杭州取快递案" data-mx="1548" data-my="64" data-ms=".46" data-mo=".14" data-mc="ink">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> 02 / 案例二</span>
+        <span>HANGZHOU · 2020—2021</span>
+      </header>
+
+      <div class="body">
+        <div class="kicker rise">02 · 案例二</div>
+        <h2 class="h2 rise" style="--d:1">杭州取快递案：<em>一条“完整剧情”的谣言</em></h2>
+
+        <div class="flow">
+          <div class="flow-step rise" style="--d:1">
+            <span class="idx">STEP 01</span>
+            <h4>偷拍</h4>
+            <p>2020.7.7 便利店店主偷拍取快递的谷女士。</p>
+          </div>
+          <div class="flow-step rise" style="--d:2">
+            <span class="idx">STEP 02</span>
+            <h4>编造</h4>
+            <p>伪造“少妇出轨快递小哥”的聊天记录与视频。</p>
+          </div>
+          <div class="flow-step rise" style="--d:3">
+            <span class="idx">STEP 03</span>
+            <h4>扩散</h4>
+            <p>微信群流出，私域裂变进入公域热搜。</p>
+          </div>
+          <div class="flow-step rise" style="--d:4">
+            <span class="idx">STEP 04</span>
+            <h4>社死</h4>
+            <p>被辞退、求职被拒，当事人陷入抑郁。</p>
+          </div>
+          <div class="flow-step rise" style="--d:5">
+            <span class="idx">STEP 05</span>
+            <h4>追责</h4>
+            <p>自诉转公诉，两被告以诽谤罪获刑。</p>
+          </div>
+        </div>
+
+        <div class="case2-bottom">
+          <div class="case2-quote rise" style="--d:5">谣言跑得快，是因为它自带<em>完整剧情</em>：人物、动机、冲突、结局，一应俱全。</div>
+          <div class="verdict rise" style="--d:6">
+            <span class="v-label">Verdict · 2021.4.30</span>
+            <span class="v-main">诽谤罪 · 有期徒刑一年</span>
+            <span class="v-sub">缓刑二年 · 杭州市余杭区人民法院</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <span>案例二 · CASE 02</span>
+        <span>05 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 06 拆解 ============ -->
+  <section class="slide dark" data-deck-label="拆解：缺口如何被填补" data-mx="1450" data-my="56" data-ms=".72" data-mo=".85" data-mc="paper">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> 03 / 拆解</span>
+        <span>FILLING THE GAP</span>
+      </header>
+
+      <div class="body">
+        <div class="kicker rise">03 · 拆解</div>
+        <h2 class="h2 rise" style="--d:1">缺口不会空着，<em>它会被最快的叙事填满</em>。</h2>
+
+        <div class="quad">
+          <div class="quad-cell rise" style="--d:1">
+            <span class="qn">01</span>
+            <div><h4>框架</h4><p>把陌生事件塞进熟悉的剧本——“女司机”三个字，省去了全部调查。</p></div>
+          </div>
+          <div class="quad-cell rise" style="--d:2">
+            <span class="qn">02</span>
+            <div><h4>情绪</h4><p>愤怒与恐惧先于核查抵达；转发，是最低成本的表态。</p></div>
+          </div>
+          <div class="quad-cell rise" style="--d:3">
+            <span class="qn">03</span>
+            <div><h4>标签</h4><p>用身份替代行为，用群体替代个人，让复杂的人变成一句话。</p></div>
+          </div>
+          <div class="quad-cell rise" style="--d:4">
+            <span class="qn">04</span>
+            <div><h4>速度</h4><p>抢首发、抢独家；更正永远比错误慢半拍，也小一号。</p></div>
+          </div>
+        </div>
+
+        <div class="quad-foot rise" style="--d:5">我们得到的往往不是事实，而是一个<em>“说得通”的故事</em>。</div>
+      </div>
+
+      <footer class="bottombar">
+        <span>拆解 · FILLING THE GAP</span>
+        <span>06 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 07 结语 ============ -->
+  <section class="slide paper" data-deck-label="结语：谁来写最后一页" data-mx="1530" data-my="70" data-ms=".44" data-mo=".13" data-mc="ink">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> 04 / 结语</span>
+        <span>WHO WRITES THE END</span>
+      </header>
+
+      <div class="body">
+        <div class="kicker rise">04 · 结语</div>
+        <h2 class="end-title rise" style="--d:1">谁来写<em>最后一页</em>？</h2>
+        <p class="end-sub rise" style="--d:2">如果缺口总会被填满，新闻业至少可以决定：由谁来填、怎样填。</p>
+
+        <div class="praxis">
+          <div class="p rise" style="--d:2">
+            <span class="pn">PRAXIS 01</span>
+            <h4>停一拍</h4>
+            <p>延迟判断，给核查留出时间；不确定，就先说“不确定”。</p>
+          </div>
+          <div class="p rise" style="--d:3">
+            <span class="pn">PRAXIS 02</span>
+            <h4>多一源</h4>
+            <p>交叉信源，分清“网传”与“证实”，不把转发当证据。</p>
+          </div>
+          <div class="p rise" style="--d:4">
+            <span class="pn">PRAXIS 03</span>
+            <h4>留一页</h4>
+            <p>更正可见、错误署名，让真相有一个正式的落款。</p>
+          </div>
+        </div>
+
+        <div class="end-quote rise" style="--d:5">悬疑小说靠缺失的最后一页留住读者；<br />新闻业靠补上最后一页赢得信任。<span class="dot">■</span>
+          <small>THE LAST PAGE IS THE FIRST DUTY</small>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <span>结语 · WHO WRITES THE END</span>
+        <span>07 — 08</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ 08 尾页 ============ -->
+  <section class="slide dark" data-deck-label="尾页" data-mx="1330" data-my="20" data-ms="1.15" data-mo=".55" data-mc="paper">
+    <div class="stage">
+      <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+      <header class="topbar">
+        <span class="brand"><i></i> MAGPIE MURDERS · CASE CLOSED</span>
+        <span>08 / 08</span>
+      </header>
+
+      <div class="body">
+        <div class="thanks">
+          <h2 class="rise">谢谢</h2>
+          <div class="en rise" style="--d:1">THANK YOU</div>
+          <div class="line rise" style="--d:2"></div>
+          <p class="msg rise" style="--d:3">真相不会自己写完最后一行。</p>
+        </div>
+      </div>
+
+      <div class="refs">
+        <p>[1] 安东尼·霍洛维茨.《喜鹊谋杀案》. 新星出版社, 2019.　[2] 重庆市万州区公安局.“10·28”公交车坠江事故警情通报, 2018-10-28.　[3] 杭州市余杭区人民法院. 郎某、何某诽谤案刑事判决, 2021-04-30.</p>
+        <div class="sig">魏海雪 · 新闻传播学<br />2026.11</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="./_shared/runtime.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+
+  /* 设计稿 1920×1080 自适应缩放 */
+  function fitDeck(){
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    root.style.setProperty('--fit', s);
+  }
+  fitDeck();
+  window.addEventListener('resize', fitDeck);
+
+  /* 跨页喜鹊印记：随当前页平滑形变 */
+  var mark = document.querySelector('.morph-mark');
+  var deck = document.querySelector('deck-stage');
+  function paintMark(){
+    var s = deck.querySelector('.slide.active');
+    if(!s || !mark) return;
+    mark.style.transform = 'translate(' + (s.dataset.mx || 1400) + 'px,' + (s.dataset.my || 60) + 'px) scale(' + (s.dataset.ms || .5) + ')';
+    mark.style.opacity = s.dataset.mo || .5;
+    mark.style.color = s.dataset.mc === 'ink' ? '#0a0a0b' : '#efece4';
+  }
+  new MutationObserver(paintMark).observe(deck, {attributes:true, subtree:true, attributeFilter:['class']});
+  setTimeout(paintMark, 60);
+})();
+</script>
+</body>
+</html>
