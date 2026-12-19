@@ -2,20 +2,39 @@
 
 一个简洁的个人博客，托管在 GitHub Pages，访问地址：<https://weihaixue.github.io>
 
+## 📚 这个仓库里有什么
+
+| 目录 / 页面 | 内容 | 线上地址 |
+| --- | --- | --- |
+| `index.html` | 博客首页（个人介绍 + 项目入口 + 文章列表） | <https://weihaixue.github.io/> |
+| `about.html` | 关于我 | <https://weihaixue.github.io/about.html> |
+| `space/` | **我的小宇宙**：3D 沉浸式入口（宇宙星空 → 花园小屋 → 房间书桌） | <https://weihaixue.github.io/space/> |
+| `museum/` | **可能的收藏馆**：作品集（视频、写作、交互、视觉四件藏品） | <https://weihaixue.github.io/museum/> |
+| `xique/` | **被撕掉的最后一页**：从《喜鹊谋杀案》看信息迷雾 | <https://weihaixue.github.io/xique/> |
+| `posts/` | 博客文章 | <https://weihaixue.github.io/posts/> |
+
+> 「我的小宇宙」的完整源代码（React + Three.js）见源码仓库，本仓库中 `space/` 为构建后的发布版本。
+
 ## 目录结构
 
 ```
-weihaixue.github.io-main/
-├── index.html          # 首页（个人介绍 + 文章列表）
+weihaixue.github.io/
+├── index.html          # 首页（个人介绍 + 项目入口 + 文章列表）
 ├── about.html          # 关于我
 ├── css/
 │   └── style.css       # 全站样式
 ├── js/
 │   ├── posts.js        # 文章列表数据（写新文章要改这里）
 │   └── main.js         # 渲染逻辑，一般不用动
+├── space/              # 我的小宇宙（构建产物）
+├── museum/             # 可能的收藏馆
+├── xique/              # 被撕掉的最后一页
 ├── posts/
-│   ├── 2026-11-29-hello-world.html   # 示例文章
-│   └── _template.html                # 新文章模板
+│   ├── 2026-11-18-todo-tool.html
+│   ├── 2026-11-22-weekend-cafe.html
+│   ├── 2026-11-26-learning-habits.html
+│   ├── 2026-11-29-hello-world.html
+│   └── _template.html  # 新文章模板
 └── README.md
 ```
 

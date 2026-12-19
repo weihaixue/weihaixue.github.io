@@ -46,6 +46,10 @@ nav a{font-size:13px;color:var(--ink2);text-decoration:none;position:relative;pa
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--pink);transition:right .3s}
 nav a:hover{color:var(--ink)} nav a:hover::after{right:0}
 .exhibit-tag{font-size:10px;letter-spacing:.16em;padding:6px 11px;border-radius:99px;background:var(--ink);color:#FBF4E7;white-space:nowrap}
+.nav-gh{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--ink);color:#FCF6EA;text-decoration:none;transition:background .28s,transform .28s}
+.nav-gh::after{display:none}
+.nav-gh:hover{background:#3A3029;color:#FCF6EA;transform:translateY(-1px)}
+.nav-gh svg{width:14px;height:14px;flex:none;display:block}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;padding:74px 0 58px}
@@ -201,8 +205,9 @@ footer b{color:var(--ink2);font-weight:500}
 @media (max-width:960px){
   .wrap{padding:0 22px}
   .topbar .wrap{height:66px;gap:12px}
-  nav{display:none}
-  .exhibit-tag{margin-left:auto}
+  nav a:not(.nav-gh){display:none}
+  nav{gap:10px}
+  .exhibit-tag{display:none}
   .brand i{font-size:8.5px;letter-spacing:.16em}
   .hero{grid-template-columns:1fr;gap:32px;padding:38px 0 42px}
   .hero-art{display:flex;flex-direction:column;padding:0 0 10px}
