@@ -13,7 +13,7 @@
 | `xique/` | **被撕掉的最后一页**：从《喜鹊谋杀案》看信息迷雾 | <https://weihaixue.github.io/xique/> |
 | `posts/` | 博客文章 | <https://weihaixue.github.io/posts/> |
 
-> 「我的小宇宙」的完整源代码（React + Three.js）见源码仓库，本仓库中 `space/` 为构建后的发布版本。
+> 「我的小宇宙」的完整源代码就在本仓库的 [`source/3d-space/`](source/3d-space/) 目录（React + Three.js + TypeScript），`space/` 是它构建后的发布版本。
 
 ## 目录结构
 
@@ -27,6 +27,8 @@ weihaixue.github.io/
 │   ├── posts.js        # 文章列表数据（写新文章要改这里）
 │   └── main.js         # 渲染逻辑，一般不用动
 ├── space/              # 我的小宇宙（构建产物）
+├── source/
+│   └── 3d-space/       # 我的小宇宙·源代码
 ├── museum/             # 可能的收藏馆
 ├── xique/              # 被撕掉的最后一页
 ├── posts/
